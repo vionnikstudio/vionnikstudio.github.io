@@ -16,8 +16,8 @@ icone: "icone-2.png"
 ordre: 1
 
 statut: "a-venir"
-sortie: "November 30, 2026"
-date_lancement: "2026-11-30"   # year-month-day, for the countdown
+sortie: "January, 2027"
+date_lancement: ""   # year-month-day, for the countdown
 
 resume: "Pick a color. Anywhere."
 

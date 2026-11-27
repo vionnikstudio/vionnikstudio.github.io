@@ -8,7 +8,7 @@ ordre: 1
 autre_langue: "/en/le-coloriste/"   # page anglaise correspondante
 
 statut: "a-venir"
-sortie: "30 novembre 2026"
+sortie: "Janvier 2027"
 date_lancement: "2026-11-30"   # format année-mois-jour, pour le compte à rebours
 
 resume: "Prélève une couleur. N'importe où."
