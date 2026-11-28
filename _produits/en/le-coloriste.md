@@ -114,5 +114,6 @@ faq:
     reponse: "Yes. Le Coloriste picks colors straight from your screen, so it works with Clip Studio Paint, Photoshop, Affinity, Figma, a web browser or any other app."
   - question: "Can I keep a separate swatch set for each project?"
     reponse: "Yes, as many as you like. A list can hold the colors of a comic character, a background, a client's brand, a website, a photo shoot or even a room you're repainting. Switch between them in one click; categories and projects help you find everything, even with hundreds of colors."
+published: true
   
 ---

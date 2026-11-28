@@ -36,11 +36,11 @@ galerie:
     legende: "Passe d'un personnage à l'autre en un clic, sans quitter ton logiciel de dessin."
 
 points:
-  - icone: "ecran"
+  - icone: "pipette"
     texte: "Prélèvement partout à l'écran, même en arrière-plan"
-  - icone: "bouclier"
+  - icone: "liste"
     texte: "Listes, catégories, projets et mots-clés"
-  - icone: "eclair"
+  - icone: "exporter"
     texte: "Export JSON, Adobe, macOS, JPG et PDF"
 
 prix: "9.99"
@@ -48,8 +48,8 @@ prix_mention: "Achat unique · Mac App Store"
 configuration: "Pour macOS 14.0+"
 lien_achat: ""
 lien_essai: ""
-tarif_titre: "9,99 $ US. Sur le Mac App Store."
-tarif_texte: "9,99 $ US"
+tarif_titre: "À partir de 9,99 $"
+tarif_texte: "Sur le Mac App Store."
 inclus:
   - "Prélèvement partout à l'écran, même en arrière-plan"
   - "Listes, catégories, projets et mots-clés"
@@ -58,10 +58,10 @@ inclus:
 
 fonctions_titre: "Chaque couleur, classée, décrite, prête à ressortir."
 fonctions:
-  - icone: "etoile"
+  - icone: "liste"
     titre: "Listes, catégories, projets"
     texte: "Range une couleur dans une liste (« Henri »), une catégorie et un projet. Retrouve-la instantanément par n'importe lequel des trois."
-  - icone: "eclair"
+  - icone: "loupe"
     titre: "Recherche & mots-clés"
     texte: "Nom, usage, HEX, RGB ou mot-clé : un champ de recherche unique filtre le nuancier pendant que tu tapes."
   - icone: "coeur"
@@ -108,4 +108,81 @@ faq:
     reponse: "Oui. Le Coloriste prélève les couleurs directement à l'écran : il fonctionne avec Clip Studio Paint, Photoshop, Affinity, Figma, un navigateur web ou n'importe quelle autre application."
   - question: "Puis-je avoir un nuancier différent pour chaque projet ?"
     reponse: "Oui, autant que tu veux. Une liste peut regrouper les couleurs d'un personnage de BD, d'un décor, de l'image de marque d'un client, d'un site web, d'une séance photo ou même d'une pièce à repeindre. Passe de l'une à l'autre en un clic ; les catégories et les projets t'aident à tout retrouver, même avec des centaines de couleurs."
+published: true
+formules:
+  - nom: "Version d'essai 7 jours"
+    prix: "0"
+    prix_mention: "Achat unique  · Mac App Store"
+    bouton: ""
+    lien: ""
+    inclus:
+      - "Version pro pour 7 jours"
+  - nom: "Version standard"
+    prix: "9,99"
+    prix_mention: "Achat unique  · Mac App Store"
+    bouton: ""
+    lien: ""
+    inclus:
+      - "Prélèvement avec la loupe, aperçu en direct, raccourci global"
+      - "Nuancier en liste ou en icônes, nom et utilisation"
+      - "Recherche, annuler / rétablir, mode clair et sombre, barre des menus"
+      - "Tailles d'échantillon 1×1 à 9×9"
+      - "Listes, catégories et projets (une liste)"
+  - nom: "Version pro"
+    prix: "12,99"
+    prix_mention: "Achat unique  · Mac App Store"
+    bouton: ""
+    lien: ""
+    inclus:
+      - "Inclut la version standard"
+      - "Listes, catégories et projets (le triple classement)"
+      - "Mots-clés"
+      - "Harmonies et contraste WCAG"
+      - "Export Adobe (.ase), macOS (.clr) et planche PDF par projet"
+      - "Import de listes et synchronisation par dossier"
+comparaison_titre: "Standard ou Pro ?"
+comparaison_colonnes:
+  - "Standard"
+  - "Pro"
+comparaison:
+  - fonction: "Prélèvement avec la loupe, aperçu en direct, raccourci global"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Tailles d'échantillon 1×1 à 9×9"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Nuancier en liste ou en icônes, nom et utilisation"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Recherche, annuler / rétablir, mode clair et sombre, barre des menus"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Copie dans plusieurs formats, export JSON et JPG 160×100"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Listes, catégories et projets (le triple classement)"
+    valeurs:
+      - "Une seule liste"
+      - "Illimités"
+  - fonction: "Mots-clés"
+    valeurs:
+      - ""
+      - "✓"
+  - fonction: "Harmonies et contraste WCAG"
+    valeurs:
+      - ""
+      - "✓"
+  - fonction: "Export Adobe (.ase), macOS (.clr) et planche PDF par projet"
+    valeurs:
+      - ""
+      - "✓"
+  - fonction: "Import de listes et synchronisation par dossier"
+    valeurs:
+      - ""
+      - "✓"
 ---
