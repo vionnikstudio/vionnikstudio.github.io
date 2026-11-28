@@ -1,0 +1,26 @@
+---
+layout: defaut
+---
+{%- comment -%}
+  Gabarit de la page « Applications » : le haut de la page vient de
+  « titre », « surtitre » et « intro » ; puis les cartes de toutes les
+  applications. Un clic sur une carte ouvre la page de l'application.
+{%- endcomment -%}
+<section class="hero page-hero">
+  <div class="wrap">
+    {%- if page.surtitre %}<span class="eyebrow">{{ page.surtitre }}</span>{% endif %}
+    <h1>{{ page.titre }}</h1>
+    {%- if page.intro %}<p class="hero-sub">{{ page.intro }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="sec page-sec" id="produits">
+  <div class="wrap">
+    {%- if content != "" %}
+    <div class="texte" style="margin-bottom:40px">
+{{ content }}
+    </div>
+    {%- endif %}
+    {% include cartes-applications.html %}
+  </div>
+</section>

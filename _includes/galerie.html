@@ -17,7 +17,7 @@
       <div class="galerie-piste" tabindex="0" role="region" aria-label="{{ t_zone }}">
         {%- for d in diapos %}
         <figure class="galerie-diapo">
-          <img src="{{ include.dossier | append: d.image | relative_url }}" alt="{{ d.legende | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+          <img src="{{ include.dossier | append: d.image | relative_url }}" alt="{{ d.legende | replace: "<br>", " " | strip_html | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
           {%- if d.legende %}<figcaption>{{ d.legende }}</figcaption>{% endif %}
         </figure>
         {%- endfor %}

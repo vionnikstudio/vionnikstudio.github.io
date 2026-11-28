@@ -136,3 +136,22 @@ layout: defaut
     </div>
   </div>
 </section>
+
+{%- comment -%} Réseaux sociaux : une icône par réseau dont l'adresse est remplie {%- endcomment -%}
+{%- assign reseaux = page.reseaux | where_exp: "r", "r.adresse != blank" -%}
+{%- if reseaux.size > 0 %}
+<section class="sec tint" id="reseaux">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:28px">
+      <span class="eyebrow">{{ t.reseaux }}</span>
+      {%- if page.reseaux_titre %}<h2>{{ page.reseaux_titre }}</h2>{% endif %}
+    </div>
+    <div class="reseaux">
+      {%- for r in reseaux %}
+      {%- assign nom_reseau = site.data.reseaux[r.reseau] | default: r.reseau -%}
+      <a class="reseau" href="{{ r.adresse }}" target="_blank" rel="noopener me" aria-label="{{ nom_reseau }}" title="{{ nom_reseau }}">{% include icone.html nom=r.reseau taille=26 %}</a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

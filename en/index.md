@@ -60,6 +60,6 @@ principes:
     texte: "Native apps that follow macOS conventions and run on recent Macs."
 
 # ── "Contact" section ───────────────────────────────────────────
-contact_titre: "Let's talk"
-contact_texte: "A question about an app, a suggestion, an idea? Write to us, we answer personally."
+contact_titre: "To reach us"
+contact_texte: "A question about an app, a suggestion, an idea? <br>Write to us, we answer personally."
 ---

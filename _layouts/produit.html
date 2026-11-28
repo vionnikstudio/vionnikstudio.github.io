@@ -14,7 +14,7 @@ layout: defaut
 
   <section class="hero produit">
     <div class="wrap">
-      <a class="crumb" href="{{ t.racine | append: '#produits' | relative_url }}">{{ t.toutes_applications }}</a>
+      <a class="crumb" href="{{ t.applications_url | relative_url }}">{{ t.toutes_applications }}</a>
       <div class="hero-grid">
         <div>
           <div class="title-row">
@@ -127,6 +127,19 @@ layout: defaut
   {%- endif %}
   {%- endfor %}
 
+  {%- if p.nouveautes and p.nouveautes.size > 0 %}
+  <section class="sec" id="nouveautes">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">{{ t.nouveautes }}</span><h2>{{ t.nouveautes_titre }}</h2></div>
+      <div class="faq-list">
+        {%- for n in p.nouveautes %}
+        <details{% if forloop.first %} open{% endif %}><summary>{{ t.version }} {{ n.version }}{% if n.date and n.date != "" %} · {{ n.date }}{% endif %}<span class="plus"></span></summary><div class="faq-a">{{ n.texte }}</div></details>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
   <section class="sec tint" id="tarif">
     <div class="wrap">
       <div class="section-head" style="margin-bottom:44px">
@@ -134,6 +147,30 @@ layout: defaut
         <h2>{{ p.tarif_titre | default: t.tarif_defaut }}</h2>
         {%- if p.tarif_texte %}<p>{{ p.tarif_texte }}</p>{% endif %}
       </div>
+      {%- if p.formules and p.formules.size > 0 %}
+      {%- comment -%} Plusieurs formules (essai, standard, pro…) : une carte chacune, côte à côte {%- endcomment -%}
+      <div class="price-grid">
+        {%- for f in p.formules %}
+        <div class="price-card{% if f.vedette %} featured{% endif %}">
+          {%- if f.vedette %}<span class="price-flag">{{ t.populaire }}</span>{% endif %}
+          <h3>{{ f.nom }}</h3>
+          {% include prix.html p=f complet=true %}
+          {%- comment -%} prix.html change « p » : on revient à l'application {%- endcomment -%}{%- assign p = page -%}
+          {%- if f.inclus %}
+          <ul class="plist">
+            {%- for i in f.inclus %}<li>{% include icone.html nom="crochet" taille=18 %}{{ i }}</li>{% endfor %}
+          </ul>
+          {%- endif %}
+          {%- if f.lien and f.lien != "" %}
+          <a class="btn {% if f.vedette %}btn-primary{% else %}btn-ghost{% endif %}" href="{{ f.lien }}">{{ f.bouton | default: t.choisir }}</a>
+          {%- else %}
+          {% include boutons.html p=p %}
+          {%- endif %}
+        </div>
+        {%- endfor %}
+      </div>
+      {%- if p.configuration %}<div class="req" style="text-align:center;margin-top:24px">{{ p.configuration }}</div>{% endif %}
+      {%- else %}
       <div class="price-card">
         {%- assign rab = p.rabais | append: "" | remove: "%" | strip | plus: 0 -%}
         {%- assign pn = p.prix | append: "" | replace: ",", "." | remove: "$" | remove: " " | plus: 0 -%}
@@ -151,8 +188,39 @@ layout: defaut
         {% include boutons.html p=p %}
         {%- if p.statut != "disponible" %}<div class="fine">{{ p.sortie | default: t.date_a_venir }} · {{ t.ecris_nous }}</div>{% endif %}
       </div>
+      {%- endif %}
     </div>
   </section>
+
+  {%- if p.comparaison and p.comparaison.size > 0 and p.comparaison_colonnes.size > 0 %}
+  {%- comment -%} Tableau de comparaison : ✓ = un crochet, un texte = le texte, vide = rien {%- endcomment -%}
+  <section class="sec" id="comparaison">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">{{ t.comparaison }}</span>
+        {%- if p.comparaison_titre and p.comparaison_titre != "" %}<h2>{{ p.comparaison_titre }}</h2>{% endif %}
+      </div>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">{{ t.fonction }}</th>{% for c in p.comparaison_colonnes %}<th scope="col">{{ c }}</th>{% endfor %}</tr>
+          </thead>
+          <tbody>
+            {%- for ligne in p.comparaison %}
+            <tr>
+              <th scope="row">{{ ligne.fonction }}</th>
+              {%- for c in p.comparaison_colonnes %}
+              {%- assign valeur = ligne.valeurs[forloop.index0] %}
+              <td>{% if valeur == "✓" %}<span class="compare-oui">{% include icone.html nom="crochet" taille=22 %}<span class="sr-only">{{ t.inclus_oui }}</span></span>{% elsif valeur and valeur != "" %}{{ valeur }}{% else %}<span class="sr-only">{{ t.inclus_non }}</span>{% endif %}</td>
+              {%- endfor %}
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
 
   {%- if p.faq %}
   <section class="sec">

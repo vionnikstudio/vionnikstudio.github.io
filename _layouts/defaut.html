@@ -17,12 +17,24 @@
 {%- assign desc_page = site.description -%}
 {%- endif %}
 <title>{{ titre_page }}</title>
-<meta name="description" content="{{ desc_page | strip_html | escape }}">
+<meta name="description" content="{{ desc_page | replace: "<br>", " " | strip_html | escape }}">
 <meta property="og:title" content="{{ titre_page | escape }}">
-<meta property="og:description" content="{{ desc_page | strip_html | escape }}">
+<meta property="og:description" content="{{ desc_page | replace: "<br>", " " | strip_html | escape }}">
 <meta property="og:type" content="website">
-{%- if page.nom %}
-<meta property="og:image" content="{{ site.url }}{{ '/assets/produits/' | append: page.slug | append: '/' | append: page.icone | relative_url }}">
+{%- comment -%} Image de partage : celle de l'application, sinon son icône, sinon celle du site {%- endcomment -%}
+{%- assign adresse_site = site.url -%}
+{%- unless adresse_site contains "://" %}{% assign adresse_site = "https://" | append: site.url %}{% endunless -%}
+{%- assign img_partage = "" -%}{%- assign grande_image = false -%}
+{%- if page.nom and page.image_partage and page.image_partage != "" -%}
+{%- assign img_partage = '/assets/produits/' | append: page.slug | append: '/' | append: page.image_partage -%}{%- assign grande_image = true -%}
+{%- elsif page.nom -%}
+{%- assign img_partage = '/assets/produits/' | append: page.slug | append: '/' | append: page.icone -%}
+{%- elsif site.image_partage and site.image_partage != "" -%}
+{%- assign img_partage = '/assets/img/' | append: site.image_partage -%}{%- assign grande_image = true -%}
+{%- endif %}
+{%- if img_partage != "" %}
+<meta property="og:image" content="{{ adresse_site }}{{ img_partage | relative_url }}">
+<meta name="twitter:card" content="{% if grande_image %}summary_large_image{% else %}summary{% endif %}">
 {%- endif %}
 <meta name="theme-color" content="#0B1B3B">
 <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
@@ -55,14 +67,10 @@
   <div class="nav-row">
     <a class="brand" href="{{ t.racine | relative_url }}" aria-label="{{ site.title }}"><img src="{{ '/assets/img/' | append: site.logo | relative_url }}" alt="{{ site.title }}"></a>
     <nav class="nav-links" aria-label="Navigation">
-      <a href="{{ t.racine | append: '#produits' | relative_url }}">{{ t.menu_applications }}</a>
-      {%- for p in produits limit: 3 %}
-      <a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.nom }}</a>
-      {%- endfor %}
+      <a href="{{ t.applications_url | relative_url }}"{% if page.url == t.applications_url or page.layout == "produit" %} aria-current="page"{% endif %}>{{ t.menu_applications }}</a>
       <a href="{{ t.soutien_url | relative_url }}"{% if page.url == t.soutien_url %} aria-current="page"{% endif %}>{{ t.menu_soutien }}</a>
       <a href="{{ autre | relative_url }}" lang="{{ t.autre_langue_code }}">{{ t.autre_langue_nom }}</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="{{ t.racine | append: '#contact' | relative_url }}">{{ t.menu_contact }}</a>
   </div>
 </header>
 
@@ -74,7 +82,7 @@
   <div class="foot-row">
     <div class="foot-brand"><img src="{{ '/assets/img/' | append: site.logo | relative_url }}" alt="{{ site.title }}"><span>© {{ site.annee }} {{ site.title }}. {{ t.droits }}</span></div>
     <nav class="foot-links" aria-label="{{ t.pied }}">
-      <a href="{{ t.racine | append: '#produits' | relative_url }}">{{ t.menu_applications }}</a>
+      <a href="{{ t.applications_url | relative_url }}">{{ t.menu_applications }}</a>
       <a href="{{ t.racine | append: '#studio' | relative_url }}">{{ t.menu_studio }}</a>
       <a href="{{ t.soutien_url | relative_url }}">{{ t.menu_soutien }}</a>
       <a href="{{ t.confidentialite_url | relative_url }}">{{ t.menu_confidentialite }}</a>

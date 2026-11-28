@@ -18,6 +18,9 @@
 {%- else -%}
   <a class="{{ b1 }}" href="mailto:{{ site.courriel }}?subject={{ t.aviser_sujet | append: p.nom | uri_escape }}">{{ t.aviser }}</a>
 {%- endif -%}
+{%- if p.lien_app_store and p.lien_app_store != "" -%}
+  <a class="{{ b2 }}" href="{{ p.lien_app_store }}">{{ t.app_store }}</a>
+{%- endif -%}
 {%- if include.lien_page -%}
   <a class="{{ b2 }}" href="{{ p.url | relative_url }}">{{ t.decouvrir }} {{ p.nom }}</a>
 {%- endif -%}

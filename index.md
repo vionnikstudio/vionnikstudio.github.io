@@ -32,7 +32,7 @@ bandeau:
 
 # ── Section des applications ────────────────────────────────────
 applications_titre: "Des applications simples, faites pour durer"
-applications_texte: "Chaque application a sa propre identité et sa propre page. Choisis-en une pour tout savoir."
+applications_texte: "Chaque application a sa propre identité et sa propre page. <br>Choisis-en une pour tout savoir."
 
 # ── Section « Le studio » ───────────────────────────────────────
 studio_titre: "Vionnik, en trois syllabes"
@@ -64,6 +64,7 @@ principes:
 
 # ── Section « Contact » ─────────────────────────────────────────
 # (L'adresse courriel se change dans _config.yml)
-contact_titre: "Parlons-en"
-contact_texte: "Une question sur une application, une suggestion, une idée ? Écris-nous, on répond nous-mêmes."
+contact_titre: "Pour nous joindre"
+contact_texte: "Une question sur une application, une suggestion, une idée ? <br>Écris-nous, on répond nous-mêmes."
+reseaux:
 ---
