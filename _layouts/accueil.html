@@ -80,34 +80,7 @@ layout: defaut
       <h2>{{ page.applications_titre }}</h2>
       <p>{{ page.applications_texte }}</p>
     </div>
-    <div class="pgrid">
-      {%- for p in produits %}
-      {%- assign p_img = '/assets/produits/' | append: p.slug | append: '/' -%}
-      {%- assign rab = p.rabais | append: "" | remove: "%" | strip | plus: 0 -%}
-      {%- assign prix_txt = p.prix | append: "" | strip -%}
-      {%- assign pn = prix_txt | replace: ",", "." | remove: "$" | remove: " " | plus: 0 -%}
-      {%- if pn <= 0 %}{% assign rab = 0 %}{% endif -%}
-      <a class="pcard" href="{{ p.url | relative_url }}" style="--p:{{ p.couleur | default: '#2874E2' }}">
-        <div>
-          <div class="pcard-top">
-            <span class="ic"><img src="{{ p_img | append: p.icone | relative_url }}" alt="" width="64" height="64"></span>
-            <span class="chips">
-              {%- if rab > 0 %}<span class="chip chip-promo" data-promo="{% include promo-attr.html p=p %}" hidden>−{{ rab }}&nbsp;%</span>{% endif %}
-              {%- if p.statut == "disponible" %}<span class="chip chip-p">{% if p.version %}{{ t.version }} {{ p.version }}{% else %}{{ t.disponible }}{% endif %}</span>
-              {%- else %}<span class="chip chip-soon">{{ t.bientot }}</span>{% endif %}
-            </span>
-          </div>
-          <h3>{{ p.nom }}</h3>
-          <div class="kind">{{ p.categorie }}</div>
-          <p>{{ p.resume }}</p>
-          {%- if prix_txt != "" %}<div class="pcard-price">{% include prix.html p=p %}</div>{% endif %}
-          <span class="go">{% if p.statut == "disponible" %}{{ t.voir_page }}{% else %}{{ t.decouvrir }} {{ p.nom }}{% if p.sortie %} · {% if lng == "en" %}{{ p.sortie }}{% else %}{{ p.sortie | downcase }}{% endif %}{% endif %}{% endif %} →</span>
-        </div>
-        {%- if p.image_principale %}
-        <div class="pcard-shot"><img src="{{ p_img | append: p.image_principale | relative_url }}" alt="" loading="lazy"></div>
-        {%- endif %}
-      </a>
-      {%- endfor %}
+    {% include cartes-applications.html %}
     </div>
   </div>
 </section>
