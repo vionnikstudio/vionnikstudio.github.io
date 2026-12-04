@@ -24,7 +24,7 @@ resume: "Pick a color. Anywhere."
 surtitre: "Artists will love it"
 accroche: "Pick a color. Anywhere."
 description: "An eyedropper for Mac that works even when the app is in the background. Every color becomes a named swatch, organized by list, category and project, ready to export to Photoshop, macOS or a PDF color sheet."
-image_principale: "capture-principale.png"
+image_principale: "01-an.png"
 image_principale_texte: "Le Coloriste main window, swatches shown as icons"
 infos:
   - "macOS app"
@@ -42,11 +42,11 @@ galerie:
     legende: "Switch from one character to the next in one click, without leaving your drawing app."
 
 points:
-  - icone: "ecran"
+  - icone: "pipette"
     texte: "Pick colors anywhere on screen, even in the background"
-  - icone: "bouclier"
+  - icone: "liste"
     texte: "Lists, categories, projects and tags"
-  - icone: "eclair"
+  - icone: "exporter"
     texte: "Export to JSON, Adobe, macOS, JPG and PDF"
 
 prix: "9.99"
@@ -64,10 +64,10 @@ inclus:
 
 fonctions_titre: "Every color, filed, described, ready to use again."
 fonctions:
-  - icone: "etoile"
+  - icone: "liste"
     titre: "Lists, categories, projects"
     texte: "File a color in a list (\"Henri\"), a category and a project. Find it instantly by any of the three."
-  - icone: "eclair"
+  - icone: "loupe"
     titre: "Search & tags"
     texte: "Name, usage, HEX, RGB or tag: a single search field filters your swatches as you type."
   - icone: "coeur"
@@ -83,7 +83,7 @@ sections:
       - "Eyedropper (magnifier) or live preview"
       - "RGB and HEX shown under the pointer"
       - "Sample sizes: 1×1, 3×3, 5×5, 9×9"
-    image: "capture-directe.png"
+    image: "02-an.png"
     image_texte: "Live preview — RGB and HEX under the pointer"
 
   - surtitre: "GO FURTHER"
@@ -92,7 +92,7 @@ sections:
     points:
       - "Complementary, analogous, triad"
       - "AA / AAA contrast"
-    image: "capture-harmonies.png"
+    image: "03-an.png"
     image_texte: "Color harmonies and WCAG contrast window"
 
   - surtitre: "SETTINGS"
@@ -102,7 +102,7 @@ sections:
       - "Light, dark or automatic appearance"
       - "Sample size and copy format"
       - "Sync across multiple Macs"
-    image: "capture-reglages.png"
+    image: "05-an.png"
     image_texte: "General tab of the settings"
 
 faq:
@@ -115,5 +115,81 @@ faq:
   - question: "Can I keep a separate swatch set for each project?"
     reponse: "Yes, as many as you like. A list can hold the colors of a comic character, a background, a client's brand, a website, a photo shoot or even a room you're repainting. Switch between them in one click; categories and projects help you find everything, even with hundreds of colors."
 published: true
+formules:
+  - nom: "Trial version 7 days"
+    prix: "0"
+    prix_mention: "One-time purchase · Mac App Store"
+    bouton: ""
+    lien: ""
+    inclus:
+      - "Pro version for 7 days"
+  - nom: "Standard version"
+    prix: "9,99"
+    prix_mention: "One-time purchase · Mac App Store"
+    bouton: ""
+    lien: ""
+    inclus:
+      - "Color picking with the magnifying glass, live preview, global keyboard shortcut"
+      - "Swatch list or icons, name and use"
+      - "Search, cancel / restore, light and dark mode, menu bar"
+      - "Swatch sizes 1×1 to 9×9"
+      - "Lists, categories and projects (a list)"
+  - nom: "Pro version"
+    prix: "12,99"
+    prix_mention: "One-time purchase · Mac App Store"
+    bouton: ""
+    lien: ""
+    inclus:
+      - "Includes the standard version"
+      - "Lists, categories and projects (triple ranking)"
+      - "Keywords"
+      - "Harmonies and contrast WCAG"
+      - "Export Adobe (.ase), macOS (.clr) and PDF sheet by project"
+      - "Importing lists and folder synchronization"
+comparaison_colonnes:
+  - "Standard"
+  - "Pro"
+comparaison:
+  - fonction: "Color picking with the magnifying glass, live preview, global keyboard shortcut"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Swatch sizes 1×1 to 9×9"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Swatch list or icons, name and use"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Search, cancel / restore, light and dark mode, menu bar"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Copy in multiple formats, export JSON and JPG 160×100"
+    valeurs:
+      - "✓"
+      - "✓"
+  - fonction: "Lists, categories and projects (triple ranking)"
+    valeurs:
+      - "A single list"
+      - "Unlimited"
+  - fonction: "Keywords"
+    valeurs:
+      - ""
+      - "✓"
+  - fonction: "Harmonies and contrast WCAG"
+    valeurs:
+      - ""
+      - "✓"
+  - fonction: "Export Adobe (.ase), macOS (.clr) and PDF sheet per project"
+    valeurs:
+      - ""
+      - "✓"
+  - fonction: "Import of lists and folder synchronization"
+    valeurs:
+      - ""
+      - "✓"
+comparaison_titre: "Standard or Pro?"
   
 ---

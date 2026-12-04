@@ -16,7 +16,7 @@ resume: "Prélève une couleur. N'importe où."
 surtitre: "Les artistes vont l'adorer"
 accroche: "Prélève une couleur. N'importe où."
 description: "Une pipette pour Mac qui fonctionne même quand l'app est en arrière-plan. Chaque couleur devient un échantillon nommé, classé par liste, catégorie et projet — prêt à exporter vers Photoshop, macOS ou une planche PDF."
-image_principale: "capture-principale.png"
+image_principale: "01-fr.png"
 image_principale_texte: "Fenêtre principale de Le Coloriste, nuancier en icônes"
 infos:
   - "Application macOS"
@@ -77,7 +77,7 @@ sections:
       - "Pipette (loupe) ou aperçu en direct"
       - "RGB et HEX affichés sous le curseur"
       - "Tailles d'échantillon : 1×1, 3×3, 5×5, 9×9"
-    image: "capture-directe.png"
+    image: "02-fr.png"
     image_texte: "Aperçu en direct — RGB et HEX sous le curseur"
 
   - surtitre: "POUR ALLER PLUS LOIN"
@@ -86,7 +86,7 @@ sections:
     points:
       - "Complémentaire, analogues, triade"
       - "Contraste AA / AAA"
-    image: "capture-harmonies.png"
+    image: "03-fr-2.png"
     image_texte: "Fenêtre des harmonies de couleurs et du contraste WCAG"
 
   - surtitre: "RÉGLAGES"

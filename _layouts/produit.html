@@ -207,6 +207,9 @@ layout: defaut
           </thead>
           <tbody>
             {%- for ligne in p.comparaison %}
+            {%- if ligne.section %}
+            <tr class="compare-section"><th scope="colgroup" colspan="{{ p.comparaison_colonnes.size | plus: 1 }}">{{ ligne.fonction }}</th></tr>
+            {%- else %}
             <tr>
               <th scope="row">{{ ligne.fonction }}</th>
               {%- for c in p.comparaison_colonnes %}
@@ -214,6 +217,7 @@ layout: defaut
               <td>{% if valeur == "✓" %}<span class="compare-oui">{% include icone.html nom="crochet" taille=22 %}<span class="sr-only">{{ t.inclus_oui }}</span></span>{% elsif valeur and valeur != "" %}{{ valeur }}{% else %}<span class="sr-only">{{ t.inclus_non }}</span>{% endif %}</td>
               {%- endfor %}
             </tr>
+            {%- endif %}
             {%- endfor %}
           </tbody>
         </table>

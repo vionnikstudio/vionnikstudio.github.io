@@ -371,4 +371,5 @@ section[id],div[id]{scroll-margin-top:80px}
 .compare td{color:var(--ink-soft)}
 .compare tbody tr:last-child th,.compare tbody tr:last-child td{border-bottom:0}
 .compare-oui{display:inline-flex;color:var(--p,var(--accent))}
+.compare .compare-section th{padding-top:22px;font-family:var(--display);font-size:17px;font-weight:800;color:var(--ink);background:var(--bg-alt);text-align:left}
 @media (max-width:640px){.compare th,.compare td{padding:12px 14px;font-size:14.5px}}
