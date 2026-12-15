@@ -1,0 +1,40 @@
+{%- comment -%}
+  Les cartes de tous les bundles (page « Applications »).
+  Elles se créent toutes seules à partir des fiches du dossier _bundles.
+{%- endcomment -%}
+{%- assign lng = page.lang | default: "fr" -%}
+{%- assign t = site.data.textes[lng] -%}
+{%- assign bundles_liste = site.bundles | where: "lang", lng | sort: "ordre" -%}
+    <div class="pgrid bgrid">
+      {%- for b in bundles_liste %}
+      {%- include bundle-calcul.html b=b -%}
+      {%- assign b_img = '/assets/bundles/' | append: b.slug | append: '/' -%}
+      {%- assign b_prix = b.prix | append: "" | strip -%}
+      <a class="pcard" href="{{ b.url | relative_url }}" style="--p:{{ b.couleur | default: '#2874E2' }}">
+        <div>
+          <div class="pcard-top">
+            <span class="bcard-stack">
+              {%- for s in b.applications limit: 4 %}
+              {%- assign b_app = bc_toutes | where: "slug", s | first %}
+              {%- if b_app %}<img src="{{ '/assets/produits/' | append: b_app.slug | append: '/' | append: b_app.icone | relative_url }}" alt="" width="56" height="56">{% endif %}
+              {%- endfor %}
+            </span>
+            <span class="chips">
+              {%- if bundle_pct > 0 %}<span class="chip chip-promo">{{ t.economise }} {{ bundle_pct }}&nbsp;%</span>{% endif %}
+              {%- if b.statut == "disponible" %}<span class="chip chip-p">{{ t.disponible }}</span>
+              {%- else %}<span class="chip chip-soon">{{ t.bientot }}</span>{% endif %}
+            </span>
+          </div>
+          <h3>{{ b.nom }}</h3>
+          <div class="kind">{{ t.bundle_de }} {{ bundle_nb }} {% if bundle_nb == 1 %}{{ t.application_nb }}{% else %}{{ t.applications_nb }}{% endif %}</div>
+          <p>{{ b.resume }}</p>
+          {%- if b_prix != "" %}
+          <div class="pcard-price">{% include prix.html p=b %}
+            {%- if bundle_eco > 0 %}<div class="fine"><s>{% include argent.html valeur=bundle_total %}</s> · {{ t.valeur_separee | downcase }}</div>{% endif %}
+          </div>
+          {%- endif %}
+          <span class="go">{{ t.decouvrir_bundle }} →</span>
+        </div>
+      </a>
+      {%- endfor %}
+    </div>

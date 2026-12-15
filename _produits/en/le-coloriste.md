@@ -14,6 +14,7 @@ categorie: "A SWATCH LIBRARY, NOT A PILE OF SCREENSHOTS"
 couleur: "#1D7FC4"
 icone: "icone-2.png"
 ordre: 1
+accueil: true
 
 statut: "a-venir"
 sortie: "January, 2027"
@@ -24,7 +25,7 @@ resume: "Pick a color. Anywhere."
 surtitre: "Artists will love it"
 accroche: "Pick a color. Anywhere."
 description: "An eyedropper for Mac that works even when the app is in the background. Every color becomes a named swatch, organized by list, category and project, ready to export to Photoshop, macOS or a PDF color sheet."
-image_principale: "01-an.png"
+image_principale: "01-an-1.png"
 image_principale_texte: "Le Coloriste main window, swatches shown as icons"
 infos:
   - "macOS app"
@@ -83,7 +84,7 @@ sections:
       - "Eyedropper (magnifier) or live preview"
       - "RGB and HEX shown under the pointer"
       - "Sample sizes: 1×1, 3×3, 5×5, 9×9"
-    image: "02-an.png"
+    image: "02-an-1.png"
     image_texte: "Live preview — RGB and HEX under the pointer"
 
   - surtitre: "GO FURTHER"
@@ -92,7 +93,7 @@ sections:
     points:
       - "Complementary, analogous, triad"
       - "AA / AAA contrast"
-    image: "03-an.png"
+    image: "03-an-1.png"
     image_texte: "Color harmonies and WCAG contrast window"
 
   - surtitre: "SETTINGS"

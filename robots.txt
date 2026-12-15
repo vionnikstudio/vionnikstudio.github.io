@@ -1,0 +1,8 @@
+---
+permalink: /robots.txt
+sitemap: false
+---
+User-agent: *
+Allow: /
+
+Sitemap: {% if site.url contains "://" %}{{ site.url }}{% else %}https://{{ site.url }}{% endif %}/sitemap.xml

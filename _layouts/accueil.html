@@ -80,8 +80,17 @@ layout: defaut
       <h2>{{ page.applications_titre }}</h2>
       <p>{{ page.applications_texte }}</p>
     </div>
+    {%- comment -%}
+      Seules les applications cochées « Afficher sur la page d'accueil » (dans l'app) sont montrées.
+      Si aucune n'est cochée, on les montre toutes plutôt que de laisser la section vide.
+    {%- endcomment -%}
+    {%- capture vedettes -%}{% include cartes-applications.html accueil=true %}{%- endcapture -%}
+    {%- if vedettes contains "pcard" %}
+    {{ vedettes }}
+    {%- else %}
     {% include cartes-applications.html %}
-    </div>
+    {%- endif %}
+    <p class="sec-more"><a class="btn btn-primary" href="{{ t.applications_url | relative_url }}">{{ t.voir_toutes_applications }}</a></p>
   </div>
 </section>
 

@@ -36,6 +36,60 @@
 <meta property="og:image" content="{{ adresse_site }}{{ img_partage | relative_url }}">
 <meta name="twitter:card" content="{% if grande_image %}summary_large_image{% else %}summary{% endif %}">
 {%- endif %}
+{%- comment -%}
+  Pour les moteurs de recherche : l'adresse officielle de la page (canonical), ses deux langues (hreflang),
+  la description de l'application (données structurées) et, pour une application iPhone/iPad, la bannière « Ouvrir dans l'App Store ».
+  Rien à modifier ici : tout vient des fiches.
+{%- endcomment -%}
+{%- if page.url == "/404.html" %}
+<meta name="robots" content="noindex">
+{%- else %}
+<link rel="canonical" href="{{ adresse_site }}{{ page.url | relative_url }}">
+<meta property="og:url" content="{{ adresse_site }}{{ page.url | relative_url }}">
+{%- if page.autre_langue and page.autre_langue != "" %}
+{%- if lng == "en" %}{% assign url_fr = page.autre_langue %}{% assign url_en = page.url %}{% else %}{% assign url_fr = page.url %}{% assign url_en = page.autre_langue %}{% endif %}
+<link rel="alternate" hreflang="fr" href="{{ adresse_site }}{{ url_fr | relative_url }}">
+<link rel="alternate" hreflang="en" href="{{ adresse_site }}{{ url_en | relative_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ adresse_site }}{{ url_fr | relative_url }}">
+{%- endif %}
+{%- endif %}
+{%- if page.layout == "produit" %}
+{%- assign infos_txt = page.infos | join: " " | prepend: " " | downcase %}
+{%- assign est_ios = false %}{% if infos_txt contains " ios" %}{% assign est_ios = true %}{% endif %}
+{%- if est_ios and page.lien_app_store and page.lien_app_store != "" %}
+{%- assign id_app = page.lien_app_store | split: "/id" | last | split: "?" | first | split: "/" | first | plus: 0 %}
+{%- if id_app > 0 %}
+<meta name="apple-itunes-app" content="app-id={{ id_app }}">
+{%- endif %}
+{%- endif %}
+{%- assign prix_ld = page.prix | append: "" | replace: ",", "." | remove: "$" | remove: " " | plus: 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": {{ page.nom | jsonify }},
+  "url": {{ adresse_site | append: page.url | jsonify }},
+  "description": {{ desc_page | replace: "<br>", " " | strip_html | jsonify }},
+  "inLanguage": {{ lng | jsonify }},
+  "operatingSystem": {% if est_ios %}"iOS"{% else %}"macOS"{% endif %},
+{%- if page.version and page.version != "" %}
+  "softwareVersion": {{ page.version | jsonify }},
+{%- endif %}
+{%- if img_partage != "" %}
+  "image": {{ adresse_site | append: img_partage | jsonify }},
+{%- endif %}
+{%- if site.devise_code and site.devise_code != "" and page.prix and page.prix != "" %}
+  "offers": {
+    "@type": "Offer",
+    "price": {{ prix_ld | jsonify }},
+    "priceCurrency": {{ site.devise_code | jsonify }},
+    "availability": {% if page.statut == "disponible" %}"https://schema.org/InStock"{% else %}"https://schema.org/PreOrder"{% endif %}
+  },
+{%- endif %}
+  "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ adresse_site | append: "/" | jsonify }} }
+}
+</script>
+{%- endif %}
 <meta name="theme-color" content="#0B1B3B">
 <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">

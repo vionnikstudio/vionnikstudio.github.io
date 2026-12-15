@@ -15,6 +15,10 @@ annee: "2026"
 # n'est pas configuré).
 url: "vionnik.com"
 
+# Code de la devise de tes prix, pour dire à Google combien coûtent tes applications
+# (par exemple CAD, USD ou EUR). Laisse vide : le prix n'est alors pas donné à Google.
+devise_code: "CAD"
+
 # ───── Ne pas modifier sous cette ligne ─────
 lang: fr
 baseurl: ""
@@ -22,12 +26,21 @@ collections:
   produits:
     output: true
     permalink: /:name/
+  bundles:
+    output: true
+    permalink: /bundles/:name/
 defaults:
   - scope:
       path: ""
       type: produits
     values:
       layout: produit
+      lang: "fr"
+  - scope:
+      path: ""
+      type: bundles
+    values:
+      layout: bundle
       lang: "fr"
 exclude:
   - COMMENT-MODIFIER.md

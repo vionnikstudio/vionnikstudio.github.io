@@ -4,9 +4,24 @@
 {%- endcomment -%}
 {%- assign lng = page.lang | default: "fr" -%}
 {%- assign t = site.data.textes[lng] -%}
-{%- assign produits = site.produits | where: "lang", lng | sort: "ordre" -%}
+{%- comment -%}
+  Réglages facultatifs : liste=… (seulement ces applications) ou exclure="|a|b|" (toutes
+  sauf celles dont la catégorie est dans cette liste : les applications « sans catégorie »),
+  accueil=true (seulement celles cochées « Afficher sur la page d'accueil »).
+{%- endcomment -%}
+{%- if include.liste -%}
+  {%- assign produits = include.liste -%}
+{%- else -%}
+  {%- assign produits = site.produits | where: "lang", lng | sort: "ordre" -%}
+{%- endif -%}
+{%- assign exclure = include.exclure | append: "" -%}
     <div class="pgrid">
       {%- for p in produits %}
+      {%- assign cle_famille = "|" | append: p.famille | append: "|" -%}
+      {%- assign ignorer = false -%}
+      {%- if exclure != "" and exclure contains cle_famille %}{% assign ignorer = true %}{% endif -%}
+      {%- if include.accueil %}{% assign sur_accueil = p.accueil | append: "" %}{% if sur_accueil != "true" %}{% assign ignorer = true %}{% endif %}{% endif -%}
+      {%- unless ignorer %}
       {%- assign p_img = '/assets/produits/' | append: p.slug | append: '/' -%}
       {%- assign rab = p.rabais | append: "" | remove: "%" | strip | plus: 0 -%}
       {%- assign prix_txt = p.prix | append: "" | strip -%}
@@ -32,4 +47,6 @@
         <div class="pcard-shot"><img src="{{ p_img | append: p.image_principale | relative_url }}" alt="" loading="lazy"></div>
         {%- endif %}
       </a>
+            {%- endunless %}
       {%- endfor %}
+    </div>

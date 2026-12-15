@@ -5,6 +5,7 @@ categorie: "UN NUANCIER, PAS UNE PILE DE CAPTURES"
 couleur: "#1D7FC4"
 icone: "icone-2.png"
 ordre: 1
+accueil: true
 autre_langue: "/en/le-coloriste/"   # page anglaise correspondante
 
 statut: "a-venir"

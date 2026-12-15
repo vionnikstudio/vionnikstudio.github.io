@@ -1,0 +1,28 @@
+{%- comment -%}
+  Calculs d'un bundle (include.b). Les résultats sont lus par les gabarits qui appellent ce fichier :
+    bundle_nb     le nombre d'applications du bundle qui existent sur le site (une application masquée ou supprimée est ignorée)
+    bundle_total  le prix de ces applications achetées séparément
+    bundle_eco    l'économie en dollars (0 s'il n'y en a pas)
+    bundle_pct    l'économie en pourcentage, arrondie
+    bc_toutes     les applications de la langue de la page
+{%- endcomment -%}
+{%- assign bc_b = include.b -%}
+{%- assign bc_lng = page.lang | default: "fr" -%}
+{%- assign bc_toutes = site.produits | where: "lang", bc_lng -%}
+{%- assign bundle_nb = 0 -%}
+{%- assign bundle_total = 0 -%}
+{%- for bc_s in bc_b.applications -%}
+  {%- assign bc_app = bc_toutes | where: "slug", bc_s | first -%}
+  {%- if bc_app -%}
+    {%- assign bundle_nb = bundle_nb | plus: 1 -%}
+    {%- assign bc_prix = bc_app.prix | append: "" | replace: ",", "." | remove: "$" | remove: " " | plus: 0 -%}
+    {%- assign bundle_total = bundle_total | plus: bc_prix -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign bc_prix_bundle = bc_b.prix | append: "" | replace: ",", "." | remove: "$" | remove: " " | plus: 0 -%}
+{%- assign bundle_eco = 0 -%}
+{%- assign bundle_pct = 0 -%}
+{%- if bc_prix_bundle > 0 and bundle_total > bc_prix_bundle -%}
+  {%- assign bundle_eco = bundle_total | minus: bc_prix_bundle -%}
+  {%- assign bundle_pct = bundle_eco | times: 100.0 | divided_by: bundle_total | round -%}
+{%- endif -%}

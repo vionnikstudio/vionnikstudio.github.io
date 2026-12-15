@@ -1,0 +1,10 @@
+{%- comment -%} Une adresse du plan du site (utilisé par sitemap.xml) {%- endcomment -%}
+{%- assign lng_p = include.p.lang | default: "fr" -%}
+{%- if lng_p == "en" %}{% assign url_fr_p = include.p.autre_langue %}{% assign url_en_p = include.p.url %}{% else %}{% assign url_fr_p = include.p.url %}{% assign url_en_p = include.p.autre_langue %}{% endif %}
+  <url>
+    <loc>{{ adresse_site }}{{ include.p.url | relative_url }}</loc>
+{%- if include.p.autre_langue and include.p.autre_langue != "" %}
+    <xhtml:link rel="alternate" hreflang="fr" href="{{ adresse_site }}{{ url_fr_p | relative_url }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ adresse_site }}{{ url_en_p | relative_url }}"/>
+{%- endif %}
+  </url>

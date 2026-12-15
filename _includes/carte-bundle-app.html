@@ -1,0 +1,24 @@
+{%- comment -%}
+  La carte d'une application dans la page d'un bundle (include.a : l'application).
+{%- endcomment -%}
+{%- assign cb_a = include.a -%}
+{%- assign cb_lng = page.lang | default: "fr" -%}
+{%- assign cb_t = site.data.textes[cb_lng] -%}
+{%- assign cb_img = '/assets/produits/' | append: cb_a.slug | append: '/' -%}
+{%- assign cb_prix = cb_a.prix | append: "" | strip -%}
+      <a class="pcard" href="{{ cb_a.url | relative_url }}" style="--p:{{ cb_a.couleur | default: '#2874E2' }}">
+        <div>
+          <div class="pcard-top">
+            <span class="ic"><img src="{{ cb_img | append: cb_a.icone | relative_url }}" alt="" width="64" height="64"></span>
+            <span class="chips">
+              {%- if cb_a.statut == "disponible" %}<span class="chip chip-p">{% if cb_a.version %}{{ cb_t.version }} {{ cb_a.version }}{% else %}{{ cb_t.disponible }}{% endif %}</span>
+              {%- else %}<span class="chip chip-soon">{{ cb_t.bientot }}</span>{% endif %}
+            </span>
+          </div>
+          <h3>{{ cb_a.nom }}</h3>
+          <div class="kind">{{ cb_a.categorie }}</div>
+          <p>{{ cb_a.resume }}</p>
+          {%- if cb_prix != "" %}<div class="pcard-price">{% include prix.html p=cb_a %}</div>{% endif %}
+          <span class="go">{{ cb_t.voir_page }} →</span>
+        </div>
+      </a>

@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+{%- assign adresse_site = site.url -%}{%- unless adresse_site contains "://" %}{% assign adresse_site = "https://" | append: site.url %}{% endunless -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- comment -%} Plan du site pour Google : toutes les pages visibles, avec leur équivalent dans l'autre langue. Rien à modifier. {%- endcomment -%}
+{%- for p in site.pages %}{% if p.layout and p.sitemap != false and p.url != "/404.html" %}{% include sitemap-url.html p=p %}{% endif %}{% endfor %}
+{%- for p in site.produits %}{% include sitemap-url.html p=p %}{% endfor %}
+{%- for p in site.bundles %}{% include sitemap-url.html p=p %}{% endfor %}
+</urlset>

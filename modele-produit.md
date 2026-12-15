@@ -11,9 +11,11 @@
 nom: "Nom de l'application"
 version: "1.0"
 categorie: "Catégorie · Sous-catégorie"
+famille: ""   # catégorie sur la page Applications (se choisit dans l'app)
 couleur: "#1D4ED8"
 icone: "icone.jpg"
 ordre: 2
+accueil: true
 
 statut: "a-venir"
 sortie: "Cet hiver"

@@ -6,6 +6,8 @@ layout: defaut
   « titre », « surtitre » et « intro » ; puis les cartes de toutes les
   applications. Un clic sur une carte ouvre la page de l'application.
 {%- endcomment -%}
+{%- assign lng = page.lang | default: "fr" -%}
+{%- assign t = site.data.textes[lng] -%}
 <section class="hero page-hero">
   <div class="wrap">
     {%- if page.surtitre %}<span class="eyebrow">{{ page.surtitre }}</span>{% endif %}
@@ -21,6 +23,64 @@ layout: defaut
 {{ content }}
     </div>
     {%- endif %}
+    {%- assign categories = page.categories -%}
+    {%- if categories.size > 0 %}
+    {%- comment -%}
+      Les applications rangées par catégorie (celles de la page « Applications » dans l'app),
+      puis celles qui n'ont aucune catégorie. Une catégorie vide n'apparaît pas.
+    {%- endcomment -%}
+    {%- assign tous = site.produits | where: "lang", lng | sort: "ordre" -%}
+    {%- assign cles = "|" -%}
+    {%- capture navigation -%}
+      {%- for c in categories -%}
+        {%- assign cles = cles | append: c.id | append: "|" -%}
+        {%- assign liste = tous | where: "famille", c.id -%}
+        {%- if liste.size > 0 %}<a class="cat-pill" href="#cat-{{ c.id }}">{{ c.nom }}</a>{% endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- capture sans_categorie -%}
+      {% include cartes-applications.html exclure=cles %}
+    {%- endcapture -%}
+    {%- if sans_categorie contains "pcard" %}
+      {%- assign navigation = navigation | append: '<a class="cat-pill" href="#cat-autres">' | append: t.autres_applications | append: '</a>' -%}
+    {%- endif %}
+    {%- if navigation contains "cat-pill" and navigation contains "</a><a" %}
+    <nav class="cat-nav" aria-label="{{ t.categories }}">{{ navigation }}</nav>
+    {%- endif %}
+    {%- for c in categories %}
+    {%- assign liste = tous | where: "famille", c.id -%}
+    {%- if liste.size > 0 %}
+    <div class="cat-bloc" id="cat-{{ c.id }}">
+      <h2 class="cat-titre">{{ c.nom }}</h2>
+      {% include cartes-applications.html liste=liste %}
+    </div>
+    {%- endif %}
+    {%- endfor %}
+    {%- if sans_categorie contains "pcard" %}
+    <div class="cat-bloc" id="cat-autres">
+      <h2 class="cat-titre">{{ t.autres_applications }}</h2>
+      {{ sans_categorie }}
+    </div>
+    {%- endif %}
+    {%- else %}
     {% include cartes-applications.html %}
+    {%- endif %}
   </div>
 </section>
+
+{%- assign lng = page.lang | default: "fr" -%}
+{%- assign t = site.data.textes[lng] -%}
+{%- assign bundles_existants = site.bundles | where: "lang", lng -%}
+{%- if bundles_existants.size > 0 %}
+{%- comment -%} Les bundles : plusieurs applications vendues ensemble (fiches du dossier _bundles) {%- endcomment -%}
+<section class="sec tint page-sec" id="bundles">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{{ t.bundles }}</span>
+      <h2>{{ t.bundles_titre }}</h2>
+      <p>{{ t.bundles_intro }}</p>
+    </div>
+    {% include cartes-bundles.html %}
+  </div>
+</section>
+{%- endif %}
