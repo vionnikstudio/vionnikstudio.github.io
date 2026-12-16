@@ -9,7 +9,7 @@ permalink: /en/le-coloriste/
 autre_langue: "/le-coloriste/"   # page française correspondante
 
 nom: "Le Coloriste"
-version: "1.5.3"
+version: "1.0"
 categorie: "A SWATCH LIBRARY, NOT A PILE OF SCREENSHOTS"
 couleur: "#1D7FC4"
 icone: "icone-2.png"
