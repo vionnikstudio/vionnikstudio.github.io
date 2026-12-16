@@ -1,6 +1,6 @@
 ---
 nom: "Le Coloriste"
-version: "1.5.3"
+version: "1.0"
 categorie: "UN NUANCIER, PAS UNE PILE DE CAPTURES"
 couleur: "#1D7FC4"
 icone: "icone-2.png"
@@ -186,4 +186,5 @@ comparaison:
     valeurs:
       - ""
       - "✓"
+famille: "pour-les-creatifs"
 ---

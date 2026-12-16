@@ -8,7 +8,7 @@ permalink: /en/privacy/
 autre_langue: "/confidentialite/"
 ---
 
-Last updated: October 28, 2026
+Last updated: December 16, 2026
 
 *This policy is also available in French. In case of any discrepancy, the French version prevails.*
 

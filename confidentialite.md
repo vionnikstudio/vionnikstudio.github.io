@@ -2,12 +2,12 @@
 layout: page
 titre: "Politique de confidentialité"
 surtitre: "Confidentialité"
-intro: "Le Coloriste ne recueille aucune donnée. Voici, en détail, comment nous protégeons vos renseignements."
+intro: "Le Coloriste et PitFitBox ne recueillent aucune donnée. Voici, en détail, comment nous protégeons vos renseignements."
 permalink: /confidentialite/
 autre_langue: "/en/privacy/"
 ---
 
-Dernière mise à jour : 28 octobre 2026
+Dernière mise à jour : 16 décembre 2026
 
 ## 1. Qui nous sommes et ce que couvre cette politique
 

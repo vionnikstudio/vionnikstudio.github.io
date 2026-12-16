@@ -192,5 +192,6 @@ comparaison:
       - ""
       - "✓"
 comparaison_titre: "Standard or Pro?"
+famille: "pour-les-creatifs"
   
 ---
