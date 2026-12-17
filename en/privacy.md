@@ -41,9 +41,9 @@ This person ensures this policy is followed and answers any question, access req
 - **Purchases go through Apple.** We never see your name, card or billing address.
 - **If you email us**, we use your address only to reply, unless you agree to receive our news.
 
-## 4. Le Coloriste
+## 4. The Colorist
 
-**What the app stores:** your colors, swatches and preferences, saved on your Mac. If you turn on sync, they are also synced across your Macs through your own iCloud account, under Apple's privacy policy. Studio Vionnik has no access to your iCloud.
+**What the app stores:** your colors, swatches and preferences, saved on your Mac. If you turn on sync, they are also synced across your Macs through your own iCloud account or any other synced folder you choose, under the privacy policy of that service. Studio Vionnik has no access to your iCloud nor that folder.
 
 **Screen access:** to pick a color from another app, macOS may ask you to allow Le Coloriste to read the screen. The app uses this only to read pixel colors, on your Mac. No image of your screen is saved or transmitted. You can revoke this permission at any time in System Settings › Privacy & Security.
 

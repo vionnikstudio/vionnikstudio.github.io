@@ -40,7 +40,7 @@ Cette personne veille au respect de cette politique et répond à toute question
 
 ## 4. Le Coloriste
 
-**Ce que l'application conserve :** vos couleurs, nuanciers et préférences, enregistrés sur votre Mac. Si vous activez la synchronisation, ils sont aussi synchronisés entre vos Macs par votre propre compte iCloud, sous la politique de confidentialité d'Apple. Studio Vionnik n'a pas accès à votre iCloud.
+**Ce que l'application conserve :** vos couleurs, nuanciers et préférences, enregistrés sur votre Mac. Si vous activez la synchronisation, ils sont aussi synchronisés entre vos Macs par votre propre compte iCloud ou par tout autre dossier synchronisé que vous choisissez, sous la politique de confidentialité d'Apple. Studio Vionnik n'a accès ni à votre iCloud ni à ce dossier.
 
 **Accès à l'écran :** pour prélever une couleur dans une autre application, macOS peut vous demander d'autoriser Le Coloriste à lire l'écran. L'application s'en sert uniquement pour lire la couleur des pixels, sur votre Mac. Aucune image de votre écran n'est enregistrée ni transmise. Vous pouvez retirer cette autorisation en tout temps dans Réglages Système › Confidentialité et sécurité.
 
