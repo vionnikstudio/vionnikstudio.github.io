@@ -1,0 +1,20 @@
+{%- comment -%}
+  La partie « Nos applications » de la page Confidentialité : une section par application,
+  avec le texte du champ « Confidentialité » de sa fiche. Une application sans texte n'y apparaît pas.
+  Chaque section a une ancre (/confidentialite/#le-coloriste) et sa page courte. Rien à modifier ici.
+{%- endcomment -%}
+{%- capture cf_nl %}
+{% endcapture -%}
+{%- assign cf_lng = page.lang | default: "fr" -%}
+{%- assign cf_t = site.data.textes[cf_lng] -%}
+{%- assign cf_apps = site.produits | where: "lang", cf_lng | sort: "ordre" -%}
+{%- for cf_a in cf_apps -%}
+{%- assign cf_texte = cf_a.confidentialite | append: "" | replace: "<br>", cf_nl | strip -%}
+{%- if cf_texte != "" %}
+<section class="confid-app" id="{{ cf_a.slug }}">
+<h3>{{ cf_a.nom }}</h3>
+{{ cf_texte | markdownify }}
+<p class="confid-lien"><a href="{{ cf_t.confid_chemin | append: cf_a.slug | append: '/' | relative_url }}">{{ cf_t.confid_page_app }}</a></p>
+</section>
+{%- endif -%}
+{%- endfor %}

@@ -3,7 +3,7 @@ layout: page
 lang: en
 titre: "Privacy Policy"
 surtitre: "Privacy"
-intro: "Le Coloriste collects no data. Here is, in detail, how we protect your information."
+intro: "Our apps keep your data on your Mac. Here is, in detail, how we protect your information."
 permalink: /en/privacy/
 autre_langue: "/confidentialite/"
 ---
@@ -18,7 +18,7 @@ Studio Vionnik ("we") is a Québec business that designs apps for Mac. Our addre
 
 This policy explains what personal information we collect, why, how we protect it and what your rights are. It applies to:
 
-- our app **Le Coloriste**;
+- our apps (each has its own section below);
 - our website vionnik.com;
 - any email exchanges you have with us.
 
@@ -35,23 +35,21 @@ This person ensures this policy is followed and answers any question, access req
 
 ## 3. In short
 
-- **Le Coloriste runs on your Mac.** Your colors stay there. We have no server that receives them.
+- **Our apps run on your Mac.** Your data stays there. We have no server that receives it.
 - **We don't create user accounts**, and we never sell, rent or trade personal information.
 - **No ads, no ad trackers.**
 - **Purchases go through Apple.** We never see your name, card or billing address.
 - **If you email us**, we use your address only to reply, unless you agree to receive our news.
 
-## 4. The Colorist
+## 4. Our apps
 
-**What the app stores:** your colors, swatches and preferences, saved on your Mac. If you turn on sync, they are also synced across your Macs through your own iCloud account or any other synced folder you choose, under the privacy policy of that service. Studio Vionnik has no access to your iCloud nor that folder.
+Each app has its own section below, with what makes it different. The other sections of this policy apply to all our apps. Each section also has its own short page, at the address shown under its text.
 
-**Screen access:** to pick a color from another app, macOS may ask you to allow Le Coloriste to read the screen. The app uses this only to read pixel colors, on your Mac. No image of your screen is saved or transmitted. You can revoke this permission at any time in System Settings › Privacy & Security.
-
-**What Studio Vionnik receives:** nothing.
+{% include confidentialite-apps.html %}
 
 ## 5. App Store purchases and data provided by Apple
 
-Le Coloriste is sold through the App Store. Apple handles payment, billing, taxes and refunds under its own privacy policy. **We receive neither your name, nor your address, nor your payment information.**
+Our apps are sold through the App Store. Apple handles payment, billing, taxes and refunds under its own privacy policy. **We receive neither your name, nor your address, nor your payment information.**
 
 Apple provides us with:
 
@@ -74,7 +72,7 @@ We do not sell or share any personal information for commercial purposes. The on
 
 | Third party | Role | Server location |
 |---|---|---|
-| Apple | Sales, payment, updates, crash reports, iCloud | United States and elsewhere |
+| Apple | Sales, payment, updates, crash reports and, for apps that use it, iCloud | United States and elsewhere |
 | Apple | Receiving your emails | United States and elsewhere |
 | GitHub | Website hosting | United States |
 | Cloudflare | Domain management (DNS) and anonymous visit statistics | United States and elsewhere |

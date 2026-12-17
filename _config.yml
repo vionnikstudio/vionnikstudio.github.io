@@ -29,6 +29,9 @@ collections:
   bundles:
     output: true
     permalink: /bundles/:name/
+  confidentialites:
+    output: true
+    permalink: /confidentialite/:name/
 defaults:
   - scope:
       path: ""
@@ -41,6 +44,12 @@ defaults:
       type: bundles
     values:
       layout: bundle
+      lang: "fr"
+  - scope:
+      path: ""
+      type: confidentialites
+    values:
+      layout: confidentialite-app
       lang: "fr"
 exclude:
   - COMMENT-MODIFIER.md

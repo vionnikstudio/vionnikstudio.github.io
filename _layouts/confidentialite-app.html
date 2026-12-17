@@ -1,0 +1,32 @@
+---
+layout: defaut
+---
+{%- comment -%}
+  La page courte de confidentialité d'une application (/confidentialite/le-coloriste/), celle qu'on indique
+  dans App Store Connect. Le texte vient du champ « Confidentialité » de la fiche de l'application ;
+  les principes communs viennent des mots fixes (_data/textes.yml). Le fichier de cette page est créé et
+  retiré tout seul par l'app GitPush Web. Rien à modifier ici.
+{%- endcomment -%}
+{%- capture cf_nl %}
+{% endcapture -%}
+{%- assign lng = page.lang | default: "fr" -%}
+{%- assign t = site.data.textes[lng] -%}
+{%- assign cf_texte = "" -%}
+{%- for cf_a in site.produits -%}
+{%- if cf_a.slug == page.app and cf_a.lang == lng -%}{%- assign cf_texte = cf_a.confidentialite | append: "" | replace: "<br>", cf_nl | strip -%}{%- endif -%}
+{%- endfor -%}
+<section class="hero page-hero">
+  <div class="wrap">
+    <span class="eyebrow">{{ t.menu_confidentialite }}</span>
+    <h1>{{ page.titre }}</h1>
+  </div>
+</section>
+
+<section class="sec page-sec">
+  <div class="wrap texte">
+{{ cf_texte | markdownify }}
+<h2>{{ t.confid_commun_titre }}</h2>
+<p>{{ t.confid_commun_texte }}</p>
+<p><a class="btn btn-primary" href="{{ t.confidentialite_url | relative_url }}">{{ t.confid_complete }}</a></p>
+  </div>
+</section>
