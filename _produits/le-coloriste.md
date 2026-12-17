@@ -113,14 +113,14 @@ published: true
 formules:
   - nom: "Version d'essai 7 jours"
     prix: "0"
-    prix_mention: "Achat unique  · Mac App Store"
+    prix_mention: "Achat unique · Mac App Store"
     bouton: ""
     lien: ""
     inclus:
       - "Version pro pour 7 jours"
   - nom: "Version standard"
     prix: "9,99"
-    prix_mention: "Achat unique  · Mac App Store"
+    prix_mention: "Achat unique · Mac App Store"
     bouton: ""
     lien: ""
     inclus:
@@ -131,7 +131,7 @@ formules:
       - "Listes, catégories et projets (une liste)"
   - nom: "Version pro"
     prix: "12,99"
-    prix_mention: "Achat unique  · Mac App Store"
+    prix_mention: "Achat unique · Mac App Store"
     bouton: ""
     lien: ""
     inclus:

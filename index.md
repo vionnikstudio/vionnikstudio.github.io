@@ -15,7 +15,7 @@ annonce:
   produit: "le-coloriste"
   # Les trois lignes suivantes sont facultatives : laisse "" et le
   # site écrit l'annonce tout seul à partir de la fiche du produit.
-  surtitre: "Les artistes vont l'adorer!"
+  surtitre: "Les artistes vont l'adorer !"
   titre: ""
   texte: "Une pipette pour Mac qui fonctionne même quand l'app est en arrière-plan. Chaque couleur devient un échantillon nommé, classé par liste, catégorie et projet — prêt à exporter vers Photoshop, macOS ou une planche PDF."
 
