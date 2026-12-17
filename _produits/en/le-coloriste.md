@@ -193,5 +193,6 @@ comparaison:
       - "✓"
 comparaison_titre: "Standard or Pro?"
 famille: "pour-les-creatifs"
+confidentialite: "## The Colorist<br><br>**What the app keeps:** your colors, swatch palettes, and preferences, saved on your Mac. If you enable syncing, they are also synced across your Macs through your own iCloud account or any other synchronized folder you choose, under Apple's privacy policy. Studio Vionnik does not have access to your iCloud or that folder.<br><br>**Screen access:** to pick a color from another app, macOS may ask you to allow Le Coloriste to read the screen. The app only uses this to read the color of the pixels on your Mac. No image from your screen is saved or transmitted. You can revoke this permission at any time in System Settings › Privacy and Security.<br><br>**What Studio Vionnik gets:** nothing."
   
 ---
