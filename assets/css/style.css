@@ -324,6 +324,7 @@ section[id],div[id]{scroll-margin-top:80px}
 .texte .confid-app{padding-inline:0;margin-top:32px}
 .texte .confid-app > * + *{margin-top:16px}
 .texte .confid-app h3{margin-top:0}
+.texte a.btn-primary,.texte a.btn-primary:hover{color:#fff;text-decoration:none}
 .texte hr{border:0;border-top:1px solid var(--line);margin-block:44px}
 .texte img{border-radius:14px}
 .texte table{width:100%;border-collapse:collapse;font-size:15.5px;display:block;overflow-x:auto}
